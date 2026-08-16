@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تۆمارکردنی نمرەکان و ئەنجام - ئامادەیی بەدرخانی کوڕان</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(rgba(15, 30, 40, 0.75), rgba(10, 20, 30, 0.85)), url('school.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 15px;
+            color: white;
+        }
+
+        nav {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 10px 15px;
+            border-radius: 16px;
+            max-width: 700px;
+            margin: 10px auto;
+            width: 100%;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 6px 15px;
+            border-radius: 10px;
+            font-weight: 500;
+            font-size: 13px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover, nav a.active {
+            background: rgba(255, 255, 255, 0.25);
+            color: #38bdf8;
+        }
+
+        .main-container {
+            max-width: 950px;
+            width: 100%;
+            margin: auto;
+            padding: 10px 0;
+        }
+
+        .glass-card {
+            background: rgba(20, 50, 65, 0.65);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 25px 15px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            margin-bottom: 20px;
+        }
+
+        .glass-card h1 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #38bdf8;
+            text-align: center;
+        }
+
+        .admin-box {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 1px dashed rgba(255, 255, 255, 0.3);
+        }
+
+        .admin-box h3 {
+            font-size: 14px;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .admin-box input, .admin-box select {
+            width: 100%;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            color: white;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .admin-box input[type="file"] {
+            padding: 7px;
+            color: #cbd5e1;
+            cursor: pointer;
+        }
+
+        .admin-box select option {
+            background: #0f172a;
+            color: white;
+        }
+
+        .admin-box input::placeholder {
+            color: #cbd5e1;
+        }
+
+        .add-btn {
+            background: #38bdf8;
+            color: #0f172a;
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            font-size: 14px;
+            transition: 0.3s;
+            margin-top: 5px;
+        }
+
+        .add-btn:hover {
+            background: #0ea5e9;
+            color: white;
+        }
+
+        .result-card {
+            background: rgba(14, 165, 233, 0.15);
+            border: 1px solid rgba(14, 165, 233, 0.4);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .result-card h3 {
+            color: #38bdf8;
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .teacher-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #38bdf8;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .teacher-filter-container {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .teacher-filter-container h3 {
+            font-size: 14px;
+            margin-bottom: 10px;
+            color: #38bdf8;
+        }
+
+        .teacher-filter-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .teacher-filter-container input, .teacher-filter-container select {
+            width: 100%;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            color: white;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .teacher-filter-container select option {
+            background: #0f172a;
+            color: white;
+        }
+
+        .teacher-filter-container input::placeholder {
+            color: #cbd5e1;
+        }
+
+        .filter-btn {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .filter-btn:hover {
+            background: #059669;
+        }
+
+        .request-change-box {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px dashed rgba(239, 68, 68, 0.4);
+            padding: 12px;
+            border-radius: 10px;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .request-change-btn {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        .request-change-btn:hover {
+            background: #dc2626;
+        }
+
+        .grades-table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px 10px;
+            text-align: center;
+            font-size: 13px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        th {
+            background: rgba(14, 165, 233, 0.3);
+            color: #38bdf8;
+            font-weight: 600;
+        }
+
+        td {
+            color: #e2e8f0;
+        }
+
+        .total-grade {
+            color: #38bdf8;
+            font-weight: bold;
+        }
+
+        .delete-btn {
+            background: rgba(239, 68, 68, 0.8);
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .delete-btn:hover {
+            background: #dc2626;
+        }
+
+        footer {
+            text-align: center;
+            padding: 10px;
+            font-size: 12px;
+            color: #cbd5e1;
+        }
+
+        @media (min-width: 600px) {
+            .form-grid, .teacher-filter-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .glass-card {
+                padding: 35px 30px;
+            }
+            .glass-card h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="page1.html">سەرەکی</a>
+        <a href="page2.html">ئاگاداری و خشتەکان</a>
+        <a href="page3.html">خشتەی ڕۆژانە</a>
+        <a href="page4.html" class="active">نمرەکان</a>
+        <a href="index.html" onclick="logoutUser()" style="background: rgba(239, 68, 68, 0.3); color: #f87171;">چوونە دەرەوە</a>
+    </nav>
+
+    <div class="main-container">
+        
+        <div class="glass-card result-card" id="studentResultCard">
+            <img id="teacherAvatarImg" src="" alt="وێنەی مامۆستا" class="teacher-avatar" style="display: none;">
+            <h3 id="resultCardTitle">📊 ئەنجامی نمرەکان</h3>
+            <p id="avgText">تکایە پۆل، لق و ناوی دەرسەکەت دیاری بکە و پشکنین بکە</p>
+            <p id="statusText">دۆخ: ---</p>
+        </div>
+
+        <div class="glass-card">
+            <h1>تۆمارکردنی نمرەکان (40 ڕۆژانە + 60 وەرزی)</h1>
+            
+            <div class="admin-box" id="adminGradeBox">
+                <h3>➕ تۆمارکردنی نمرەی نوێ (تایبەت بە بەڕێوەبەر)</h3>
+                <div class="form-grid">
+                    <input type="text" id="studentName" placeholder="ناوی قوتابی (بۆ نموونە: ئارام ئەحمەد)">
+                    
+                    <select id="gradeSelect">
+                        <option value="پۆلی 10 (زانستی)">پۆلی 10 زانستی</option>
+                        <option value="پۆلی 10 (وێژەیی)">پۆلی 10 وێژەیی</option>
+                        <option value="پۆلی 11 (زانستی)">پۆلی 11 زانستی</option>
+                        <option value="پۆلی 11 (وێژەیی)">پۆلی 11 وێژەیی</option>
+                        <option value="پۆلی 12 (زانستی)">پۆلی 12 زانستی</option>
+                        <option value="پۆلی 12 (وێژەیی)">پۆلی 12 وێژەیی</option>
+                    </select>
+
+                    <select id="sectionSelect">
+                        <option value="لقی أ">لقی أ</option>
+                        <option value="لقی ب">لقی ب</option>
+                        <option value="لقی ج">لقی ج</option>
+                        <option value="لقی د">لقی د</option>
+                    </select>
+
+                    <input type="text" id="subjectName" placeholder="ناوی بابەت (بۆ نموونە: بیرکاری)">
+                    <input type="number" id="dailyMark" placeholder="نمرەی ڕۆژانە (لە 40)">
+                    <input type="number" id="examMark" placeholder="نمرەی تاقیکردنەوەی وەرزی (لە 60)">
+                </div>
+                <button class="add-btn" onclick="addGrade()">تۆمارکردن و ئەژمارکردن</button>
+            </div>
+
+            <div class="admin-box" id="adminTeacherAssignBox" style="display: none; border-color: #38bdf8;">
+                <h3>⚙️ بەڕێوەبردن و بەستنەوەی دەرس و وێنەی مامۆستا (تایبەت بە ئەدمین)</h3>
+                <div class="form-grid">
+                    <input type="text" id="assignTeacherName" placeholder="ناوی مامۆستا (بۆ نموونە: مامۆستا عەلی)">
+                    <input type="text" id="assignTeacherSubject" placeholder="ناوی دەرس (بۆ نموونە: بیرکاری)">
+                    
+                    <div style="display: flex; flex-direction: column; gap: 5px;">
+                        <label style="font-size: 12px; color: #cbd5e1;">هەڵبژاردنی وێنەی مامۆستا:</label>
+                        <input type="file" id="assignTeacherPhotoFile" accept="image/*">
+                    </div>
+                    
+                    <select id="assignTeacherGrade">
+                        <option value="پۆلی 10 (زانستی)">پۆلی 10 زانستی</option>
+                        <option value="پۆلی 10 (وێژەیی)">پۆلی 10 وێژەیی</option>
+                        <option value="پۆلی 11 (زانستی)">پۆلی 11 زانستی</option>
+                        <option value="پۆلی 11 (وێژەیی)">پۆلی 11 وێژەیی</option>
+                        <option value="پۆلی 12 (زانستی)">پۆلی 12 زانستی</option>
+                        <option value="پۆلی 12 (وێژەیی)">پۆلی 12 وێژەیی</option>
+                    </select>
+
+                    <select id="assignTeacherSection">
+                        <option value="لقی أ">لقی أ</option>
+                        <option value="لقی ب">لقی ب</option>
+                        <option value="لقی ج">لقی ج</option>
+                        <option value="لقی د">لقی د</option>
+                    </select>
+                </div>
+                <button class="add-btn" style="background: #10b981; color: white;" onclick="saveTeacherAssignment()">پاشەکەوتکردنی دەسەڵات و وێنە</button>
+            </div>
+
+            <div class="teacher-filter-container" id="teacherFilterBox" style="display: none;">
+                <h3>🔍 پشکنینی نمرەی دەرسەکەت (تایبەت بە مامۆستا)</h3>
+                <div class="teacher-filter-grid">
+                    <select id="teacherGradeFilter">
+                        <option value="پۆلی 10 (زانستی)">پۆلی 10 زانستی</option>
+                        <option value="پۆلی 10 (وێژەیی)">پۆلی 10 وێژەیی</option>
+                        <option value="پۆلی 11 (زانستی)">پۆلی 11 زانستی</option>
+                        <option value="پۆلی 11 (وێژەیی)">پۆلی 11 وێژەیی</option>
+                        <option value="پۆلی 12 (زانستی)">پۆلی 12 زانستی</option>
+                        <option value="پۆلی 12 (وێژەیی)">پۆلی 12 وێژەیی</option>
+                    </select>
+
+                    <select id="teacherSectionFilter">
+                        <option value="لقی أ">لقی أ</option>
+                        <option value="لقی ب">لقی ب</option>
+                        <option value="لقی ج">لقی ج</option>
+                        <option value="لقی د">لقی د</option>
+                    </select>
+
+                    <input type="text" id="teacherSubjectFilter" placeholder="ناوی دەرسەکەت بنووسە (بۆ نموونە: بیرکاری)">
+                </div>
+                <button class="filter-btn" onclick="applyTeacherFilter()">پشکنینی نمرەی قوتابیانی ئەم دەرسە</button>
+                
+                <div class="request-change-box">
+                    <p style="font-size: 12px; margin-bottom: 5px;">ئایا دەتەوێت دەرس یان پۆلەکەت بگۆڕیت؟</p>
+                    <button class="request-change-btn" onclick="requestChangeFromAdmin()">📢 داوای گۆڕین لە بەڕێوەبەر بکە</button>
+                </div>
+            </div>
+
+            <div class="grades-table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ناوی قوتابی</th>
+                            <th>پۆل و لق</th>
+                            <th>بابەت</th>
+                            <th>ڕۆژانە (40)</th>
+                            <th>وەرزی (60)</th>
+                            <th>کۆی گشتی (100)</th>
+                            <th class="action-th" id="actionThHeader">کردار</th>
+                        </tr>
+                    </thead>
+                    <tbody id="gradesTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>مافی پارێزراوە &copy; 2026 ئامادەیی بەدرخانی کوڕان</p>
+    </footer>
+
+    <script>
+        function logoutUser() {
+            localStorage.removeItem('currentUserRole');
+            localStorage.removeItem('studentGrade');
+            localStorage.removeItem('studentSection');
+        }
+
+        window.onload = function() {
+            let savedGrades = localStorage.getItem('schoolGradesWithLocalImage');
+            if (savedGrades) {
+                document.getElementById('gradesTableBody').innerHTML = savedGrades;
+            }
+
+            let role = localStorage.getItem('currentUserRole');
+
+            if (role === 'student') {
+                let adminBox = document.getElementById('adminGradeBox');
+                if (adminBox) adminBox.style.display = 'none';
+
+                let assignBox = document.getElementById('adminTeacherAssignBox');
+                if (assignBox) assignBox.style.display = 'none';
+
+                let teacherBox = document.getElementById('teacherFilterBox');
+                if (teacherBox) teacherBox.style.display = 'none';
+
+                let deleteBtns = document.querySelectorAll('.delete-td-btn');
+                deleteBtns.forEach(btn => btn.style.display = 'none');
+
+                let myGrade = localStorage.getItem('studentGrade');
+                let mySection = localStorage.getItem('studentSection');
+                
+                let rows = document.querySelectorAll('#gradesTableBody tr');
+                let visibleRowsCount = 0;
+                let totalSum = 0;
+                let failedSubjects = [];
+
+                rows.forEach(row => {
+                    if (row.cells && row.cells.length > 1) {
+                        let rowText = row.cells[1].innerText;
+                        if (rowText.includes(myGrade) && rowText.includes(mySection)) {
+                            row.style.display = '';
+                            visibleRowsCount++;
+                            
+                            let subjectName = row.cells[2].innerText;
+                            let gradeVal = parseFloat(row.cells[5].innerText) || 0;
+                            totalSum += gradeVal;
+
+                            if (gradeVal < 50) {
+                                failedSubjects.push(subjectName);
+                            }
+                        } else {
+                            row.style.display = 'none';
+                        }
+                    }
+                });
+
+                if (visibleRowsCount > 0) {
+                    let average = (totalSum / visibleRowsCount).toFixed(2);
+                    document.getElementById('resultCardTitle').innerText = "📊 ئەنجامی کۆتایی و مەعەدەل";
+                    document.getElementById('avgText').innerHTML = `مەعەدەلەکەت لەسەر 100: <b>${average}</b> (کۆی گشتی: ${totalSum})`;
+
+                    let statusElement = document.getElementById('statusText');
+                    if (failedSubjects.length === 0) {
+                        statusElement.innerHTML = `دۆخ: <span style="color: #4ade80; font-weight: bold;">پیرۆزە، دەرچووی! 🎉</span>`;
+                    } else {
+                        statusElement.innerHTML = `دۆخ: <span style="color: #f87171; font-weight: bold;">دەرنەچووی، دەبێت لە خولی دووەمدا بەشداری بکەیت لەم بابەتانەدا:</span> <br><b>${failedSubjects.join(' ، ')}</b>`;
+                    }
+                } else {
+                    document.getElementById('studentResultCard').style.display = 'none';
+                }
+
+            } else if (role === 'teacher') {
+                let adminBox = document.getElementById('adminGradeBox');
+                if (adminBox) adminBox.style.display = 'none';
+                let assignBox = document.getElementById('adminTeacherAssignBox');
+                if (assignBox) assignBox.style.display = 'none';
+
+                let teacherBox = document.getElementById('teacherFilterBox');
+                if (teacherBox) teacherBox.style.display = 'block';
+
+                let deleteBtns = document.querySelectorAll('.delete-td-btn');
+                deleteBtns.forEach(btn => btn.style.display = 'none');
+                let actionTh = document.getElementById('actionThHeader');
+                if (actionTh) actionTh.style.display = 'none';
+
+                document.getElementById('resultCardTitle').innerText = "🔍 پشکنینی نمرەی دەرسەکەت";
+                document.getElementById('avgText').innerHTML = `تەنها دەتوانیت سەیری ئەو پۆل و دەرسە بکەیت کە ئەدمین بۆی دابین کردووی`;
+                document.getElementById('statusText').innerHTML = "";
+
+                let rows = document.querySelectorAll('#gradesTableBody tr');
+                rows.forEach(row => row.style.display = 'none');
+
+            } else {
+                let teacherBox = document.getElementById('teacherFilterBox');
+                if (teacherBox) teacherBox.style.display = 'none';
+
+                let assignBox = document.getElementById('adminTeacherAssignBox');
+                if (assignBox) assignBox.style.display = 'block';
+
+                document.getElementById('resultCardTitle').innerText = "🔍 بەڕێوەبەر (سەرجەم نمرەکان)";
+                document.getElementById('avgText').innerHTML = `بەڕێوەبەر دەسەڵاتی تۆمارکردن و ڕێکخستنی دەرسەکانی مامۆستایانی هەیە`;
+                document.getElementById('statusText').innerHTML = "";
+            }
+        }
+
+        function saveTeacherAssignment() {
+            let tName = document.getElementById('assignTeacherName').value.trim();
+            let tSub = document.getElementById('assignTeacherSubject').value.trim();
+            let tGrade = document.getElementById('assignTeacherGrade').value;
+            let tSec = document.getElementById('assignTeacherSection').value;
+            let fileInput = document.getElementById('assignTeacherPhotoFile');
+
+            if (tName === '' || tSub === '') {
+                alert('تکایە ناوی مامۆستا و ناوی دەرس پڕ بکەرەوە!');
+                return;
+            }
+
+            if (fileInput.files && fileInput.files[0]) {
+                let reader = new FileReader();
+                reader.onload = function(e) {
+                    let base64Image = e.target.result;
+                    
+                    let assignmentData = {
+                        teacherName: tName,
+                        subject: tSub,
+                        photo: base64Image,
+                        grade: tGrade,
+                        section: tSec
+                    };
+
+                    localStorage.setItem('teacherAssignmentWithLocalImage', JSON.stringify(assignmentData));
+                    alert(`✅ سەرکەوتوو بوو! دەسەڵات و وێنەی مامۆستا (${tName}) پاشەکەوت کرا.`);
+                };
+                reader.readAsDataURL(fileInput.files[0]);
+            } else {
+                let assignmentData = {
+                    teacherName: tName,
+                    subject: tSub,
+                    photo: '',
+                    grade: tGrade,
+                    section: tSec
+                };
+
+                localStorage.setItem('teacherAssignmentWithLocalImage', JSON.stringify(assignmentData));
+                alert(`✅ سەرکەوتوو بوو! دەسەڵاتی مامۆستا (${tName}) پاشەکەوت کرا (بە بێ وێنە).`);
+            }
+        }
+
+        function applyTeacherFilter() {
+            let tGrade = document.getElementById('teacherGradeFilter').value;
+            let tSection = document.getElementById('teacherSectionFilter').value;
+            let tSubject = document.getElementById('teacherSubjectFilter').value.trim().toLowerCase();
+
+            let savedAssignment = localStorage.getItem('teacherAssignmentWithLocalImage');
+            
+            if (!savedAssignment) {
+                alert('⚠️ هێشتا بەڕێوەبەر هیچ دەرس یان پۆلێکی بۆ تۆ تۆمار نەکردووە!');
+                return;
+            }
+
+            let officialData = JSON.parse(savedAssignment);
+
+            if (tGrade !== officialData.grade || 
+                tSection !== officialData.section || 
+                !tSubject.includes(officialData.subject.toLowerCase())) {
+                
+                alert(`⚠️ هەڵە! تۆ ئەم دەرسە یان پۆلەت پێ نەدراوە!\n(سیستەمی فەرمی مامۆستا ${officialData.teacherName}: ${officialData.grade} - ${officialData.section} - ${officialData.subject})`);
+                
+                document.getElementById('resultCardTitle').innerText = "❌ سنوردارکراوە";
+                document.getElementById('avgText').innerHTML = `ناتوانیت ئەم پۆل یان دەرسە ببەینیت، چونکە لە داتای بەڕێوەبەردا بۆت تۆمار نەکراوە.`;
+                document.getElementById('statusText').innerHTML = "";
+                document.getElementById('teacherAvatarImg').style.display = 'none';
+                
+                let rows = document.querySelectorAll('#gradesTableBody tr');
+                rows.forEach(row => row.style.display = 'none');
+                return;
+            }
+
+            let avatarImg = document.getElementById('teacherAvatarImg');
+            if (officialData.photo && officialData.photo !== '') {
+                avatarImg.src = officialData.photo;
+                avatarImg.style.display = 'block';
+            } else {
+                avatarImg.style.display = 'none';
+            }
+
+            let rows = document.querySelectorAll('#gradesTableBody tr');
+            let matchCount = 0;
+            let totalGradeSum = 0;
+
+            rows.forEach(row => {
+                if (row.cells && row.cells.length > 1) {
+                    let rowGradeSection = row.cells[1].innerText.trim();
+                    let rowSubject = row.cells[2].innerText.trim().toLowerCase();
+
+                    if (rowGradeSection.includes(tGrade) && rowGradeSection.includes(tSection) && rowSubject.includes(officialData.subject.toLowerCase())) {
+                        row.style.display = '';
+                        matchCount++;
+                        totalGradeSum += parseFloat(row.cells[5].innerText) || 0;
+                    } else {
+                        row.style.display = 'none';
+                    }
+                }
+            });
+
+            let resultCard = document.getElementById('studentResultCard');
+            resultCard.style.display = 'flex';
+
+            if (matchCount > 0) {
+                let classAvg = (totalGradeSum / matchCount).toFixed(2);
+                document.getElementById('resultCardTitle').innerText = `📊 مامۆستا: ${officialData.teacherName} | پۆل: ${tGrade} - ${tSection} (${officialData.subject})`;
+                document.getElementById('avgText').innerHTML = `تێکڕای پۆل لەم دەرسەدا: <b>${classAvg}</b> (ژمارەی قوتابیان: ${matchCount})`;
+                document.getElementById('statusText').innerHTML = `<span style="color: #4ade80;">پشکنین بە سەرکەوتوویی ئەنجام درا.</span>`;
+            } else {
+                document.getElementById('resultCardTitle').innerText = `📊 مامۆستا: ${officialData.teacherName} | هیچ نمرەیەک نەدۆزرایەوە`;
+                document.getElementById('avgText').innerHTML = `هیچ نمرەیەک بۆ ئەم پۆل و دەرسە تۆمار نەکراوە.`;
+                document.getElementById('statusText').innerHTML = "";
+            }
+        }
+
+        function requestChangeFromAdmin() {
+            alert('📢 داواکارییەکەت بۆ گۆڕینی پۆل یان دەرس نێردرا بۆ بەڕێوەبەر! تکایە سەردانی بەڕێوەبەر بکە تا دەسەڵاتەکەت بۆ نوێ بکاتەوە.');
+        }
+
+        function addGrade() {
+            let nameInput = document.getElementById('studentName');
+            let gradeSelect = document.getElementById('gradeSelect');
+            let sectionSelect = document.getElementById('sectionSelect');
+            let subjectInput = document.getElementById('subjectName');
+            let dailyInput = document.getElementById('dailyMark');
+            let examInput = document.getElementById('examMark');
+
+            if (!nameInput || !gradeSelect || !sectionSelect || !subjectInput || !dailyInput || !examInput) {
+                alert('هەڵەیەک هەیە لە خانەکان!');
+                return;
+            }
+
+            let name = nameInput.value.trim();
+            let grade = gradeSelect.value;
+            let section = sectionSelect.value;
+            let subject = subjectInput.value.trim();
+            
+            let daily = parseFloat(dailyInput.value);
+            let exam = parseFloat(examInput.value);
+
+            if (name === '' || subject === '' || isNaN(daily) || isNaN(exam)) {
+                alert('تکایە هەموو خانەکان بە دروستی پڕ بکەرەوە!');
+                return;
+            }
+
+            if (daily > 40 || daily < 0) {
+                alert('ناتوانیت! نمرەی ڕۆژانە دەبێت لە نێوان 0 بۆ 40 دا بێت.');
+                return;
+            }
+
+            if (exam > 60 || exam < 0) {
+                alert('ناتوانیت! نمرەی تاقیکردنەوەی وەرزی دەبێت لە نێوان 0 بۆ 60 دا بێت.');
+                return;
+            }
+
+            let grandTotal = daily + exam;
+
+            let tbody = document.getElementById('gradesTableBody');
+            let newRow = document.createElement('tr');
+            newRow.innerHTML = `
+                <td>${name}</td>
+                <td>${grade} - ${section}</td>
+                <td>${subject}</td>
+                <td>${daily}</td>
+                <td>${exam}</td>
+                <td class="total-grade">${grandTotal}</td>
+                <td><button class="delete-btn delete-td-btn" onclick="deleteGrade(this)">سڕینەوە</button></td>
+            `;
+
+            tbody.prepend(newRow);
+
+            nameInput.value = '';
+            subjectInput.value = '';
+            dailyInput.value = '';
+            examInput.value = '';
+
+            saveToLocalStorage();
+        }
+
+        function deleteGrade(button) {
+            let row = button.closest('tr');
+            if (row) {
+                row.remove();
+                saveToLocalStorage();
+            }
+        }
+
+        function saveToLocalStorage() {
+            let tbodyHtml = document.getElementById('gradesTableBody').innerHTML;
+            localStorage.setItem('schoolGradesWithLocalImage', tbodyHtml);
+        }
+    </script>
+</body>
+</html>
